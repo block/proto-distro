@@ -36,10 +36,10 @@ jobs:
             os: darwin
             arch: arm64
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v5.6.0
         with:
           go-version-file: go.work
           cache-dependency-path: tools/**/go.sum
@@ -72,7 +72,7 @@ jobs:
           CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X proto-distro/tools/go_fastboot.Version=$version -X proto-distro/tools/go_fastboot.GitCommit=$GITHUB_SHA" -o "$stage/go_fastboot" ./tools/go_fastboot/cmd/go_fastboot
           cp distro.yaml LICENSE tools/THIRD_PARTY_NOTICES "$stage/"
           COPYFILE_DISABLE=1 tar -C "$stage" -czf "dist/distro-tools-${TARGET_OS}-${TARGET_ARCH}.tar.gz" distro opkg-inject cb_st_flasher go_fastboot distro.yaml LICENSE THIRD_PARTY_NOTICES
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4.6.2
         with:
           name: tools-${{ matrix.os }}-${{ matrix.arch }}
           path: dist/*.tar.gz
@@ -85,7 +85,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4.3.0
         with:
           pattern: tools-*
           merge-multiple: true
