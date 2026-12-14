@@ -11,16 +11,17 @@ else
   system_secure=1
 fi
 
+# Batch unit-file changes; the final enable/disable reloads systemd before returning.
 if [ "$system_secure" -eq 0 ]; then
   echo "System is secure. Disabling SSH and enabling secure NATS server..."
-  systemctl disable --now sshd.service
+  systemctl --no-reload disable --now sshd.service
 
-  systemctl disable --now nats-server@open.service
+  systemctl --no-reload disable --now nats-server@open.service
   systemctl enable --now nats-server@secure.service
 else
   echo "System is not secure. Enabling SSH and starting open NATS server..."
-  systemctl enable --now sshd.service
+  systemctl --no-reload enable --now sshd.service
 
-  systemctl enable --now nats-server@open.service
+  systemctl --no-reload enable --now nats-server@open.service
   systemctl disable --now nats-server@secure.service
 fi
