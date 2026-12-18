@@ -15,9 +15,17 @@ workflows:
         - 'actions/download-artifact@v4'
         - 'actions/setup-go@v5'
         - 'actions/upload-artifact@v4'
+    '.github/workflows/verify-actions-lock.yml':
+        - 'actions/checkout@v6.1.0'
+        - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
     'actions/checkout@v6':
         ref: 'v6'
+        commit: 'sha1-d23441a48e516b6c34aea4fa41551a30e30af803'
+        owner_id: 44036562
+        repo_id: 197814629
+    'actions/checkout@v6.1.0':
+        ref: 'v6.1.0'
         commit: 'sha1-d23441a48e516b6c34aea4fa41551a30e30af803'
         owner_id: 44036562
         repo_id: 197814629
@@ -61,3 +69,8 @@ dependencies:
         commit: 'sha1-c7c53464625b32c7a7e944ae62b3e17d2b600130'
         owner_id: 5429470
         repo_id: 288487894
+    'github/gh-actions-lock@verify/v0.5.1':
+        ref: 'verify/v0.5.1'
+        commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
+        owner_id: 9919
+        repo_id: 1217640442
